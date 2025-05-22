@@ -1,0 +1,25 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: reportapi
+  namespace: argocd
+spec:
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: tasktracker
+  source:
+    repoURL: registry-1.docker.io
+    targetRevision: 0.1.0
+    chart: bobsytoch/reportapi
+    path: ""
+    helm:
+      releaseName: reportapi
+      passCredentials: false
+      ignoreMissingValueFiles: true
+      skipCrds: false
+  project: default
+  syncPolicy:
+    automated:
+      selfHeal: true
+    syncOptions:
+      - CreateNamespace=true
